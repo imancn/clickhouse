@@ -6,6 +6,7 @@ This repository provides a **production-ready ClickHouse setup** using Docker Co
 
 - **[📖 Complete Help Guide](help.md)** - Comprehensive ClickHouse reference with detailed explanations, examples, and best practices
 - **[⚡ Quick Cheat Sheet](cheat-sheet.md)** - Essential commands and patterns for daily ClickHouse operations
+- **[👥 User Management Script](user-management.sql)** - Complete user management toolkit with roles, permissions, quotas, and security best practices
 
 ## 🚀 Features
 - Exposes ClickHouse on **TCP (9000)** and **HTTP (8123)** ports
