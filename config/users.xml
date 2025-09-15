@@ -1,0 +1,73 @@
+<clickhouse>
+  <profiles>
+    <default>
+      <max_memory_usage>10000000000</max_memory_usage>
+      <use_uncompressed_cache>0</use_uncompressed_cache>
+      <load_balancing>random</load_balancing>
+    </default>
+    
+    <!-- Read-only profile for analytics users -->
+    <readonly>
+      <max_memory_usage>5000000000</max_memory_usage>
+      <use_uncompressed_cache>0</use_uncompressed_cache>
+      <load_balancing>random</load_balancing>
+      <readonly>1</readonly>
+    </readonly>
+  </profiles>
+
+  <quotas>
+    <default>
+      <interval>
+        <duration>3600</duration>
+        <queries>0</queries>
+        <errors>0</errors>
+        <result_rows>0</result_rows>
+        <read_rows>0</read_rows>
+        <execution_time>0</execution_time>
+      </interval>
+    </default>
+  </quotas>
+
+  <users>
+    <!-- Super user with full privileges -->
+    <default>
+      <password_sha256_hex>2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</password_sha256_hex>
+      <networks>
+        <ip>::/0</ip>
+      </networks>
+      <profile>default</profile>
+      <quota>default</quota>
+      <access_management>1</access_management>
+    </default>
+
+    <!-- Data processor user with read/write access -->
+    <data-processor>
+      <password_sha256_hex>ac56d2314f002b1bb8e72dcace35b1805d7e58bda6033ebfbf7c35f35df4d24e</password_sha256_hex>
+      <networks>
+        <ip>::/0</ip>
+      </networks>
+      <profile>default</profile>
+      <quota>default</quota>
+    </data-processor>
+
+    <!-- Metabase read-only user -->
+    <metabase>
+      <password_sha256_hex>11e3217024a6bdb9519ed998ece513b916a9f8ae8b4ad4f5bcf134e1656d589f</password_sha256_hex>
+      <networks>
+        <ip>::/0</ip>
+      </networks>
+      <profile>readonly</profile>
+      <quota>default</quota>
+    </metabase>
+
+    <!-- Power BI read-only user -->
+    <power-bi>
+      <password_sha256_hex>2827c5cf1f7f0cc848753374f5286525fecd547cd521f9c9db5a38d2c844f5a4</password_sha256_hex>
+      <networks>
+        <ip>::/0</ip>
+      </networks>
+      <profile>readonly</profile>
+      <quota>default</quota>
+    </power-bi>
+  </users>
+</clickhouse>

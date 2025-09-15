@@ -1,0 +1,12 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3
+    container_name: clickhouse_prod
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - ./config/config.xml:/etc/clickhouse-server/config.xml:ro
+      - ./config/users.xml:/etc/clickhouse-server/users.xml:ro
+      - ./data:/var/lib/clickhouse
+      - ./logs:/var/log/clickhouse-server
